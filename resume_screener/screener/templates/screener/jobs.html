@@ -1,0 +1,10 @@
+{% extends 'screener/base.html' %}
+{% block content %}
+
+<h2>Jobs</h2>
+
+{% for j in jobs %}
+    <p>{{ j.description }}</p>
+{% endfor %}
+
+{% endblock %}

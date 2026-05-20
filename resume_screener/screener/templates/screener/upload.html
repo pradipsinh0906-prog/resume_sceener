@@ -1,0 +1,21 @@
+{% extends 'screener/base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h3>Upload Resumes</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Choose Resumes</label>
+        <input type="file" name="resumes" multiple required>
+
+        <label>Job Description</label>
+        <textarea name="job_desc" rows="6" placeholder="Enter job description..." required></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'screener/base.html' %}
+{% block content %}
+
+<h2>Candidate Ranking Results</h2>
+
+<!-- Top Cards -->
+<div class="cards">
+    <div class="card">Total Candidates<br><b>{{ results|length }}</b></div>
+    <div class="card">Average Score<br><b>0.78</b></div>
+    <div class="card">Top Candidate<br><b>{{ results.0.name }}</b></div>
+</div>
+
+<div class="layout">
+
+    <!-- Left Panel -->
+    <div class="left">
+        <h3>Job Description</h3>
+        <p>{{ job.description }}</p>
+
+        <h4>Uploaded Resumes</h4>
+        {% for r in results %}
+            <div class="file">{{ r.name }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right">
+        <table>
+            <tr>
+                <th>Rank</th>
+                <th>Name</th>
+                <th>Score</th>
+            </tr>
+
+            {% for r in results %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ r.name }}</td>
+                <td>
+                    <div class="progress">
+                        <div style="width: {{ r.score|floatformat:2|floatformat:2 }}%"></div>
+                    </div>
+                    {{ r.score|floatformat:2 }}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

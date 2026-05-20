@@ -1,0 +1,12 @@
+{% extends 'screener/base.html' %}
+{% block content %}
+
+<h2>All Resumes</h2>
+
+<ul>
+    {% for r in resumes %}
+        <li>{{ r.name }}</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

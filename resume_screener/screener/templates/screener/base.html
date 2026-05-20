@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Screener</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">📄 Resume Screener</div>
+    <div class="menu">
+        <a href="{% url 'dashboard' %}" class="{% if request.path == '/' %}active{% endif %}">Dashboard</a>
+        <a href="{% url 'resumes' %}" class="{% if 'resumes' in request.path %}active{% endif %}">All Resumes</a>
+        <a href="{% url 'jobs' %}" class="{% if 'jobs' in request.path %}active{% endif %}">Jobs</a>
+        <a href="{% url 'reports' %}" class="{% if 'reports' in request.path %}active{% endif %}">Reports</a>
+    </div>
+    <div class="user">👤 Recruiter</div>
+</div>
+
+<div class="main">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>
